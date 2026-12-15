@@ -23,7 +23,7 @@ Python 3.10+ (developed on 3.13). The API, parser, DSA code and tests use **only
 
 ## Setup and run
 ```bash
-git clone  https://github.com/Abdul-Jalil1234/Formative-Two-Assessment-Momo-Api-.git && cd momo-api
+git clone  https://github.com/Abdul-Jalil1234/Formative-Two-MoMo-Api.git && change directory into that
 
 # 1. Parse XML -> JSON (also happens automatically on first server start)
 python3 dsa/parser.py data/modified_sms_v2.xml data/transactions.json
