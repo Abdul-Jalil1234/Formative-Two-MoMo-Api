@@ -1,0 +1,4 @@
+# Only needed for the optional chart, screenshots and PDF report. The API itself has no dependencies.
+matplotlib>=3.7
+Pillow>=10
+reportlab>=4
