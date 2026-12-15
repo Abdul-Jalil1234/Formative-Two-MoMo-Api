@@ -1,0 +1,47 @@
+[
+  {
+    "n": 20,
+    "linear_avg_ns": 335.0,
+    "linear_worst_ns": 565.0,
+    "dict_avg_ns": 60.0,
+    "binary_avg_ns": 145.0,
+    "index_build_ns": 1900,
+    "speedup_avg": 5.583333333333333
+  },
+  {
+    "n": 1000,
+    "linear_avg_ns": 11536.3,
+    "linear_worst_ns": 24053.5,
+    "dict_avg_ns": 51.0,
+    "binary_avg_ns": 158.9,
+    "index_build_ns": 45400,
+    "speedup_avg": 226.2019607843137
+  },
+  {
+    "n": 1691,
+    "linear_avg_ns": 20253.400354819634,
+    "linear_worst_ns": 43049.5,
+    "dict_avg_ns": 52.21762270845653,
+    "binary_avg_ns": 169.30810171496157,
+    "index_build_ns": 80300,
+    "speedup_avg": 387.86523216308046
+  },
+  {
+    "n": 10000,
+    "linear_avg_ns": 119622.55,
+    "linear_worst_ns": 310933.0,
+    "dict_avg_ns": 74.31,
+    "binary_avg_ns": 246.03,
+    "index_build_ns": 517300,
+    "speedup_avg": 1609.7772843493474
+  },
+  {
+    "n": 100000,
+    "linear_avg_ns": 3319044.55,
+    "linear_worst_ns": 12406375.5,
+    "dict_avg_ns": 158.104,
+    "binary_avg_ns": 895.886,
+    "index_build_ns": 10640600,
+    "speedup_avg": 20992.793034964325
+  }
+]

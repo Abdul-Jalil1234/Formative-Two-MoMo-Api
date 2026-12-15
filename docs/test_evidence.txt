@@ -1,0 +1,258 @@
+$ curl -s -i -u admin:******** 'http://127.0.0.1:8101/transactions?limit=2' | head -c 1100
+HTTP/1.0 200 OK
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 1104
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+
+{"total": 1691, "count": 2, "offset": 0, "limit": 2, "data": [{"id": 1, "transaction_type": "received", "amount": 2000.0, "sender": "Jane Smith", "receiver": "You", "fee": 0.0, "balance": 2000.0, "financial_transaction_id": "76662021700", "timestamp": "2024-05-10 16:30:51", "address": "M-Money", "readable_date": "10 May 2024 4:30:58 PM", "body": "You have received 2000 RWF from Jane Smith (*********013) on your mobile money account at 2024-05-10 16:30:51. Message from sender: . Your new balance:2000 RWF. Financial Transaction Id: 76662021700."}, {"id": 2, "transaction_type": "payment", "amount": 1000.0, "sender": "You", "receiver": "Jane Smith", "fee": 0.0, "balance": 1000.0, "financial_transaction_id": "73214484437", "timestamp": "2024-05-10 16:31:39", "address": "M-Money", "readable_date": "10 May 2024 4:31:46 PM", "body": "TxId: 73214484437. Your payment of 1,000 RWF to Jane Smit
+
+$ curl -s -u admin:******** http://127.0.0.1:8101/transactions | python3 -c "import sys,json; d=json.load(sys.stdin); print('total records:', d['total'])"
+total records: 1691
+
+==============================================================================
+
+$ curl -s -i -u admin:******** http://127.0.0.1:8101/transactions/5
+HTTP/1.0 200 OK
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 558
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+X-Lookup-Strategy: dict
+X-Lookup-Time-Ns: 3516
+
+{
+  "id": 5,
+  "transaction_type": "payment",
+  "amount": 2000.0,
+  "sender": "You",
+  "receiver": "Samuel Carter",
+  "fee": 0.0,
+  "balance": 38400.0,
+  "financial_transaction_id": "17818959211",
+  "timestamp": "2024-05-11 18:48:42",
+  "address": "M-Money",
+  "readable_date": "11 May 2024 6:48:49 PM",
+  "body": "TxId: 17818959211. Your payment of 2,000 RWF to Samuel Carter 14965 has been completed at 2024-05-11 18:48:42. Your new balance: 38,400 RWF. Fee was 0 RWF.Kanda*182*16# wiyandikishe muri poromosiyo ya BivaMoMotima, ugire amahirwe yo gutsindira ibihembo bishimishije."
+}
+
+==============================================================================
+
+$ curl -s -i -u admin:wrongpassword http://127.0.0.1:8101/transactions
+HTTP/1.0 401 Unauthorized
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 95
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+WWW-Authenticate: Basic realm="MoMo API", charset="UTF-8"
+
+{"error": {"code": 401, "status": "Unauthorized", "message": "Invalid or missing credentials"}}
+
+$ curl -s -i http://127.0.0.1:8101/transactions   # no credentials at all
+HTTP/1.0 401 Unauthorized
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 95
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+WWW-Authenticate: Basic realm="MoMo API", charset="UTF-8"
+
+{"error": {"code": 401, "status": "Unauthorized", "message": "Invalid or missing credentials"}}
+
+==============================================================================
+
+$ curl -s -i -u admin:******** -X POST http://127.0.0.1:8101/transactions -H 'Content-Type: application/json' -d '{"transaction_type":"transfer","amount":1500,"sender":"You","receiver":"Test Person","fee":100}'
+HTTP/1.0 201 Created
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 258
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Location: /transactions/1692
+
+{"id": 1692, "transaction_type": "transfer", "amount": 1500, "sender": "You", "receiver": "Test Person", "fee": 100, "balance": null, "financial_transaction_id": null, "timestamp": "2026-12-03 08:36:19", "address": "API", "readable_date": null, "body": null}
+
+==============================================================================
+
+$ curl -s -i -u admin:******** -X PUT http://127.0.0.1:8101/transactions/1692 -H 'Content-Type: application/json' -d '{"transaction_type":"transfer","amount":2500,"sender":"You","receiver":"Renamed Person","fee":100}'
+HTTP/1.0 200 OK
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 261
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+
+{"id": 1692, "transaction_type": "transfer", "amount": 2500, "sender": "You", "receiver": "Renamed Person", "fee": 100, "balance": null, "financial_transaction_id": null, "timestamp": "2026-12-03 08:36:19", "address": "API", "readable_date": null, "body": null}
+
+==============================================================================
+
+$ curl -s -i -u admin:******** -X DELETE http://127.0.0.1:8101/transactions/1692
+HTTP/1.0 200 OK
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 51
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+
+{"message": "Transaction 1692 deleted", "id": 1692}
+
+$ curl -s -i -u admin:******** http://127.0.0.1:8101/transactions/1692   # confirm it is gone
+HTTP/1.0 404 Not Found
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 88
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+
+{"error": {"code": 404, "status": "Not Found", "message": "Transaction 1692 not found"}}
+
+==============================================================================
+
+$ curl -s -i -u admin:******** -X POST http://127.0.0.1:8101/transactions -H 'Content-Type: application/json' -d '{"amount":-5,"transaction_type":"bogus"}'
+HTTP/1.0 422 Unprocessable Content
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 377
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+
+{"error": {"code": 422, "status": "Unprocessable Entity", "message": "Validation failed", "details": ["'sender' is required", "'receiver' is required", "'transaction_type' must be one of ['airtime', 'bundle', 'cash_power', 'deposit', 'other', 'otp', 'payment', 'received', 'reversal', 'third_party_debit', 'transfer', 'withdrawal']", "'amount' must be a non-negative number"]}}
+
+$ curl -s -i -u admin:******** http://127.0.0.1:8101/transactions/abc
+HTTP/1.0 400 Bad Request
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 116
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+
+{"error": {"code": 400, "status": "Bad Request", "message": "Transaction id must be a positive integer, got 'abc'"}}
+
+==============================================================================
+
+$ curl -s -u admin:******** 'http://127.0.0.1:8101/transactions?type=deposit&sort=-amount&limit=2' | python3 -c "import sys,json; d=json.load(sys.stdin); print('matches:', d['total']); [print(r['id'], r['transaction_type'], r['amount'], r['timestamp']) for r in d['data']]"
+matches: 249
+956 deposit 1050000.0 2024-09-24 10:41:07
+585 deposit 675000.0 2024-07-26 13:54:06
+
+$ curl -s -u admin:******** http://127.0.0.1:8101/stats | head -c 700
+{
+    "total_transactions": 1691,
+    "first_transaction": "2024-05-10 16:30:51",
+    "last_transaction": "2025-01-16 00:13:22",
+    "by_type": {
+        "airtime": {
+            "count": 15,
+            "total_amount": 36200.0,
+            "total_fees": 0.0
+        },
+        "bundle": {
+            "count": 60,
+            "total_amount": 197800.0,
+            "total_fees": 0.0
+        },
+        "cash_power": {
+            "count": 11,
+            "total_amount": 61000.0,
+            "total_fees": 0.0
+        },
+        "deposit": {
+            "count": 249,
+
+==============================================================================
+
+$ curl -s -D- -o /dev/null -u admin:******** 'http://127.0.0.1:8101/transactions/1691?strategy=linear' | grep -i -E 'HTTP|X-Lookup'
+HTTP/1.0 200 OK
+X-Lookup-Strategy: linear
+X-Lookup-Time-Ns: 225257
+
+$ curl -s -D- -o /dev/null -u admin:******** 'http://127.0.0.1:8101/transactions/1691?strategy=binary' | grep -i -E 'HTTP|X-Lookup'
+HTTP/1.0 200 OK
+X-Lookup-Strategy: binary
+X-Lookup-Time-Ns: 9443
+
+$ curl -s -D- -o /dev/null -u admin:******** 'http://127.0.0.1:8101/transactions/1691?strategy=dict' | grep -i -E 'HTTP|X-Lookup'
+HTTP/1.0 200 OK
+X-Lookup-Strategy: dict
+X-Lookup-Time-Ns: 3408
+
+==============================================================================
+
+$ curl -s -o /dev/null -w 'attempt 1: HTTP %{http_code}\n' -u admin:guess1 http://127.0.0.1:8102/transactions
+attempt 1: HTTP 401
+
+$ curl -s -o /dev/null -w 'attempt 2: HTTP %{http_code}\n' -u admin:guess2 http://127.0.0.1:8102/transactions
+attempt 2: HTTP 401
+
+$ curl -s -o /dev/null -w 'attempt 3: HTTP %{http_code}\n' -u admin:guess3 http://127.0.0.1:8102/transactions
+attempt 3: HTTP 401
+
+$ curl -s -o /dev/null -w 'attempt 4: HTTP %{http_code}\n' -u admin:guess4 http://127.0.0.1:8102/transactions
+attempt 4: HTTP 401
+
+$ curl -s -o /dev/null -w 'attempt 5: HTTP %{http_code}\n' -u admin:guess5 http://127.0.0.1:8102/transactions
+attempt 5: HTTP 401
+
+$ curl -s -o /dev/null -w 'attempt 6: HTTP %{http_code}\n' -u admin:guess6 http://127.0.0.1:8102/transactions
+attempt 6: HTTP 429
+
+$ curl -s -i -u admin:******** http://127.0.0.1:8102/transactions   # even the CORRECT password is now blocked
+HTTP/1.0 429 Too Many Requests
+Server: MoMoAPI/1.0 
+Date: Thu, 03 Dec 2026 06:36:20 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 100
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Retry-After: 60
+
+{"error": {"code": 429, "status": "Too Many Requests", "message": "Too many failed login attempts"}}
+
+==============================================================================
+
+UNIT TEST RUN
+test_every_method_is_protected (tests.test_api.AuthTests.test_every_method_is_protected) ... ok
+test_malformed_headers (tests.test_api.AuthTests.test_malformed_headers) ... ok
+test_no_credentials (tests.test_api.AuthTests.test_no_credentials) ... ok
+test_unauthenticated_delete_does_not_delete (tests.test_api.AuthTests.test_unauthenticated_delete_does_not_delete) ... ok
+test_wrong_password_and_wrong_user (tests.test_api.AuthTests.test_wrong_password_and_wrong_user) ... ok
+test_get_errors (tests.test_api.CrudTests.test_get_errors) ... ok
+test_get_one_with_every_strategy (tests.test_api.CrudTests.test_get_one_with_every_strategy) ... ok
+test_ids_are_never_reused (tests.test_api.CrudTests.test_ids_are_never_reused) ... ok
+test_list_all (tests.test_api.CrudTests.test_list_all) ... ok
+test_list_pagination_filter_sort_search (tests.test_api.CrudTests.test_list_pagination_filter_sort_search) ... ok
+test_malformed_and_missing_body (tests.test_api.CrudTests.test_malformed_and_missing_body) ... ok
+test_method_not_allowed (tests.test_api.CrudTests.test_method_not_allowed) ... ok
+test_post_put_patch_delete_lifecycle (tests.test_api.CrudTests.test_post_put_patch_delete_lifecycle) ... ok
+test_put_and_patch_unknown_id (tests.test_api.CrudTests.test_put_and_patch_unknown_id) ... ok
+test_stats_and_health (tests.test_api.CrudTests.test_stats_and_health) ... ok
+test_validation_errors (tests.test_api.CrudTests.test_validation_errors) ... ok
+test_brute_force_is_throttled_then_blocked_even_with_correct_password (tests.test_api.LockoutTests.test_brute_force_is_throttled_then_blocked_even_with_correct_password) ... ok
+test_all_strategies_agree_for_every_id (tests.test_dsa.SearchTests.test_all_strategies_agree_for_every_id) ... ok
+test_empty (tests.test_dsa.SearchTests.test_empty) ... ok
+test_missing_ids (tests.test_dsa.SearchTests.test_missing_ids) ... ok
+test_every_sms_becomes_a_record_with_unique_ids (tests.test_parser.FullDatasetTests.test_every_sms_becomes_a_record_with_unique_ids) ... ok
+test_no_unclassified_and_key_fields_present (tests.test_parser.FullDatasetTests.test_no_unclassified_and_key_fields_present) ... ok
+test_deposit_withdrawal_airtime_otp (tests.test_parser.ParseBodyTests.test_deposit_withdrawal_airtime_otp) ... ok
+test_normalise (tests.test_parser.ParseBodyTests.test_normalise) ... ok
+test_payment_with_thousands_separator (tests.test_parser.ParseBodyTests.test_payment_with_thousands_separator) ... ok
+test_received (tests.test_parser.ParseBodyTests.test_received) ... ok
+test_transfer_with_fee_and_wrapped_date (tests.test_parser.ParseBodyTests.test_transfer_with_fee_and_wrapped_date) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 3.953s
+
+OK
